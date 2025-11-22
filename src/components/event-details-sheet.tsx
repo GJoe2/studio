@@ -36,14 +36,16 @@ export function EventDetailsSheet({
       <SheetContent className="flex flex-col">
         <SheetHeader>
           <SheetTitle className="text-2xl font-headline">{event.title}</SheetTitle>
-          <SheetDescription className="flex items-center pt-2">
-            <div className="flex items-center mr-4">
-              <Calendar className="mr-2 h-4 w-4" />
-              {format(event.date, 'EEEE, MMM d, yyyy')}
-            </div>
-            <div className="flex items-center">
-              <Clock className="mr-2 h-4 w-4" />
-              {event.startTime} - {event.endTime}
+          <SheetDescription asChild>
+            <div className="flex items-center pt-2 text-sm text-muted-foreground">
+              <div className="flex items-center mr-4">
+                <Calendar className="mr-2 h-4 w-4" />
+                {format(event.date, 'EEEE, MMM d, yyyy')}
+              </div>
+              <div className="flex items-center">
+                <Clock className="mr-2 h-4 w-4" />
+                {event.startTime} - {event.endTime}
+              </div>
             </div>
           </SheetDescription>
         </SheetHeader>
