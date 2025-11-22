@@ -1,3 +1,9 @@
+import { TimeWiseCalendar } from '@/components/timewise-calendar';
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="bg-background text-foreground">
+      <TimeWiseCalendar />
+    </div>
+  );
 }

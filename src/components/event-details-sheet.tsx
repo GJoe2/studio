@@ -1,0 +1,75 @@
+'use client';
+
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetFooter
+} from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
+import { Calendar, Clock, Edit, Trash2, StickyNote } from 'lucide-react';
+import { format } from 'date-fns';
+import type { CalendarEvent } from '@/lib/types';
+import { TimerWidget } from './timer-widget';
+
+interface EventDetailsSheetProps {
+  event: CalendarEvent | null;
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
+  onEdit: (event: CalendarEvent) => void;
+  onDelete: (eventId: string) => void;
+}
+
+export function EventDetailsSheet({
+  event,
+  isOpen,
+  onOpenChange,
+  onEdit,
+  onDelete,
+}: EventDetailsSheetProps) {
+  if (!event) return null;
+
+  return (
+    <Sheet open={isOpen} onOpenChange={onOpenChange}>
+      <SheetContent className="flex flex-col">
+        <SheetHeader>
+          <SheetTitle className="text-2xl font-headline">{event.title}</SheetTitle>
+          <SheetDescription className="flex items-center pt-2">
+            <div className="flex items-center mr-4">
+              <Calendar className="mr-2 h-4 w-4" />
+              {format(event.date, 'EEEE, MMM d, yyyy')}
+            </div>
+            <div className="flex items-center">
+              <Clock className="mr-2 h-4 w-4" />
+              {event.startTime} - {event.endTime}
+            </div>
+          </SheetDescription>
+        </SheetHeader>
+        <div className="flex-grow py-4 space-y-6 overflow-y-auto">
+          {event.notes && (
+             <div className="space-y-2">
+                <h3 className="font-semibold flex items-center"><StickyNote className="mr-2 h-4 w-4"/> Notes</h3>
+                <p className="text-sm text-muted-foreground bg-secondary p-4 rounded-md whitespace-pre-wrap">{event.notes}</p>
+             </div>
+          )}
+           {event.timerDuration > 0 && (
+             <div className="space-y-2">
+                <h3 className="font-semibold">Focus Timer</h3>
+                <TimerWidget durationInMinutes={event.timerDuration} />
+             </div>
+          )}
+        </div>
+        <SheetFooter>
+          <Button variant="outline" onClick={() => onDelete(event.id)}>
+            <Trash2 className="mr-2 h-4 w-4" /> Delete
+          </Button>
+          <Button onClick={() => onEdit(event)}>
+            <Edit className="mr-2 h-4 w-4" /> Edit
+          </Button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  );
+}
