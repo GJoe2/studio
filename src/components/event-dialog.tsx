@@ -198,7 +198,7 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Reminder</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select reminder time" />
@@ -252,7 +252,7 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Repeat</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select repeat cycle" />

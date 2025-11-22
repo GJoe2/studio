@@ -9,7 +9,7 @@ import {
   SheetFooter
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Calendar, Clock, Edit, Trash2, StickyNote, Bell, Repeat, Snooze } from 'lucide-react';
+import { Calendar, Clock, Edit, Trash2, StickyNote, Bell, Repeat, AlarmClockOff } from 'lucide-react';
 import { format } from 'date-fns';
 import type { CalendarEvent } from '@/lib/types';
 import { Badge } from './ui/badge';
@@ -79,7 +79,7 @@ export function EventDetailsSheet({
             )}
             {getSnoozeText() && (
                <div className="flex items-center">
-                <Snooze className="mr-2 h-4 w-4 text-accent-foreground" />
+                <AlarmClockOff className="mr-2 h-4 w-4 text-accent-foreground" />
                 <span className="text-sm font-medium">{getSnoozeText()}</span>
               </div>
             )}
