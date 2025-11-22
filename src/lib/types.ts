@@ -10,5 +10,6 @@ export interface CalendarEvent {
   notes?: string;
   reminder: ReminderTime;
   customReminderTime?: number; // in minutes before
+  snoozeTime?: number; // in minutes
   repeat: RepeatCycle;
 }

@@ -9,7 +9,7 @@ import {
   SheetFooter
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Calendar, Clock, Edit, Trash2, StickyNote, Bell, Repeat } from 'lucide-react';
+import { Calendar, Clock, Edit, Trash2, StickyNote, Bell, Repeat, Snooze } from 'lucide-react';
 import { format } from 'date-fns';
 import type { CalendarEvent } from '@/lib/types';
 import { Badge } from './ui/badge';
@@ -45,6 +45,11 @@ export function EventDetailsSheet({
     return `Repeats ${event.repeat.charAt(0).toUpperCase() + event.repeat.slice(1)}`;
   }
 
+  const getSnoozeText = () => {
+    if (event.reminder === 'none') return null;
+    return `Snooze: ${event.snoozeTime || 5} minutes`;
+  }
+
 
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
@@ -70,6 +75,12 @@ export function EventDetailsSheet({
               <div className="flex items-center">
                 <Bell className="mr-2 h-4 w-4 text-accent-foreground" />
                 <span className="text-sm font-medium">{getReminderText()}</span>
+              </div>
+            )}
+            {getSnoozeText() && (
+               <div className="flex items-center">
+                <Snooze className="mr-2 h-4 w-4 text-accent-foreground" />
+                <span className="text-sm font-medium">{getSnoozeText()}</span>
               </div>
             )}
             {getRepeatText() && (

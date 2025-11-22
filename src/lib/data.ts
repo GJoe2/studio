@@ -9,6 +9,7 @@ export const mockEvents: CalendarEvent[] = [
     startTime: '09:00',
     endTime: '09:30',
     reminder: '5',
+    snoozeTime: 5,
     repeat: 'daily',
   },
   {
@@ -19,6 +20,7 @@ export const mockEvents: CalendarEvent[] = [
     endTime: '12:30',
     notes: 'Review the new dashboard design. Focus on UX and accessibility.',
     reminder: '15',
+    snoozeTime: 10,
     repeat: 'none',
   },
   {
@@ -38,6 +40,7 @@ export const mockEvents: CalendarEvent[] = [
     endTime: '11:00',
     notes: 'Discuss Q3 roadmap and deliverables.',
     reminder: '10',
+    snoozeTime: 5,
     repeat: 'none',
   },
   {
@@ -57,6 +60,7 @@ export const mockEvents: CalendarEvent[] = [
     endTime: '16:45',
     reminder: 'custom',
     customReminderTime: 60,
+    snoozeTime: 15,
     repeat: 'none',
   },
    {

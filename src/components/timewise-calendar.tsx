@@ -27,22 +27,24 @@ export function TimeWiseCalendar() {
   const { toast } = useToast();
 
   const handleSnooze = useCallback((event: CalendarEvent) => {
+    const snoozeMinutes = event.snoozeTime || 5;
     toast({
       title: 'Snoozed!',
-      description: `We'll remind you again for "${event.title}" in 5 minutes.`,
+      description: `We'll remind you again for "${event.title}" in ${snoozeMinutes} minutes.`,
     });
     setTimeout(() => {
         triggerReminder(event, true);
-    }, 5 * 60 * 1000); // 5 minutes
+    }, snoozeMinutes * 60 * 1000);
   }, [toast]);
 
   const triggerReminder = useCallback((event: CalendarEvent, isSnoozed = false) => {
+    const snoozeMinutes = event.snoozeTime || 5;
     toast({
       title: `${isSnoozed ? 'Snoozed Reminder' : 'Upcoming Event'}`,
       description: `"${event.title}" is starting at ${event.startTime}.`,
       action: (
         <Button variant="secondary" size="sm" onClick={() => handleSnooze(event)}>
-          Snooze 5 min
+          Snooze {snoozeMinutes} min
         </Button>
       ),
       duration: 10000, // Keep toast open for 10 seconds
@@ -120,7 +122,7 @@ export function TimeWiseCalendar() {
 
   const handleSaveEvent = (eventData: Omit<CalendarEvent, 'id'>, id?: string) => {
     if (id) {
-      setEvents(events.map((e) => (e.id === id ? { ...e, ...eventData } : e)));
+      setEvents(events.map((e) => (e.id === id ? { ...e, ...eventData, id } : e)));
       toast({ title: 'Event Updated', description: `"${eventData.title}" has been updated.` });
     } else {
       const newEvent = { ...eventData, id: crypto.randomUUID() };

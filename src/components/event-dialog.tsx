@@ -38,6 +38,7 @@ const eventSchema = z.object({
   endTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Invalid time format (HH:mm)'),
   reminder: z.custom<ReminderTime>(),
   customReminderTime: z.coerce.number().optional(),
+  snoozeTime: z.coerce.number().optional(),
   repeat: z.custom<RepeatCycle>(),
   notes: z.string().optional(),
 });
@@ -60,6 +61,7 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
       startTime: '09:00',
       endTime: '10:00',
       reminder: '10',
+      snoozeTime: 5,
       repeat: 'none',
       notes: '',
     },
@@ -76,6 +78,7 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
         endTime: event.endTime,
         reminder: event.reminder,
         customReminderTime: event.customReminderTime,
+        snoozeTime: event.snoozeTime || 5,
         repeat: event.repeat,
         notes: event.notes || '',
       });
@@ -87,6 +90,7 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
         endTime: '10:00',
         reminder: '10',
         customReminderTime: undefined,
+        snoozeTime: 5,
         repeat: 'none',
         notes: '',
       });
@@ -212,7 +216,7 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
                   </FormItem>
                 )}
               />
-              {reminderValue === 'custom' && (
+              {reminderValue === 'custom' ? (
                 <FormField
                   control={form.control}
                   name="customReminderTime"
@@ -226,7 +230,21 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
                     </FormItem>
                   )}
                 />
-              )}
+              ) : reminderValue !== 'none' ? (
+                 <FormField
+                  control={form.control}
+                  name="snoozeTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Snooze (min)</FormLabel>
+                      <FormControl>
+                        <Input type="number" placeholder="Minutes to snooze" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ) : null}
              </div>
              <FormField
                 control={form.control}
@@ -238,7 +256,7 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select repeat cycle" />
-                        </SelectTrigger>
+                        </Trigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="none">None</SelectItem>
