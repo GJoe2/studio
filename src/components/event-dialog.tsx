@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
-  DialogDescription
+  DialogDescription,
 } from '@/components/ui/dialog';
 import {
   Form,
@@ -22,20 +22,34 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { CalendarIcon } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import type { CalendarEvent, ReminderTime, RepeatCycle } from '@/lib/types';
 import { useEffect } from 'react';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from './ui/select';
 
 const eventSchema = z.object({
   title: z.string().min(1, 'Title is required'),
   date: z.date({ required_error: 'Date is required' }),
-  startTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Invalid time format (HH:mm)'),
-  endTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Invalid time format (HH:mm)'),
+  startTime: z
+    .string()
+    .regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Invalid time format (HH:mm)'),
+  endTime: z
+    .string()
+    .regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Invalid time format (HH:mm)'),
   reminder: z.custom<ReminderTime>(),
   customReminderTime: z.coerce.number().optional(),
   snoozeTime: z.coerce.number().optional(),
@@ -53,7 +67,13 @@ interface EventDialogProps {
   selectedDay: Date | null;
 }
 
-export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }: EventDialogProps) {
+export function EventDialog({
+  isOpen,
+  onOpenChange,
+  onSave,
+  event,
+  selectedDay,
+}: EventDialogProps) {
   const form = useForm<EventFormData>({
     resolver: zodResolver(eventSchema),
     defaultValues: {
@@ -107,7 +127,9 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
         <DialogHeader>
           <DialogTitle>{event ? 'Edit Event' : 'Add Event'}</DialogTitle>
           <DialogDescription>
-            {event ? "Update the details for your event." : "Fill in the details to create a new event."}
+            {event
+              ? 'Update the details for your event.'
+              : 'Fill in the details to create a new event.'}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -191,8 +213,8 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
                 )}
               />
             </div>
-             <div className="grid grid-cols-2 gap-4">
-               <FormField
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
                 control={form.control}
                 name="reminder"
                 render={({ field }) => (
@@ -224,52 +246,60 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
                     <FormItem>
                       <FormLabel>Custom (min)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="Minutes before" {...field} />
+                        <Input
+                          type="number"
+                          placeholder="Minutes before"
+                          {...field}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
               ) : reminderValue !== 'none' ? (
-                 <FormField
+                <FormField
                   control={form.control}
                   name="snoozeTime"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Snooze (min)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="Minutes to snooze" {...field} />
+                        <Input
+                          type="number"
+                          placeholder="Minutes to snooze"
+                          {...field}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
               ) : null}
-             </div>
-             <FormField
-                control={form.control}
-                name="repeat"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Repeat</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select repeat cycle" />
-                        </Trigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="none">None</SelectItem>
-                        <SelectItem value="daily">Daily</SelectItem>
-                        <SelectItem value="weekly">Weekly</SelectItem>
-                        <SelectItem value="monthly">Monthly</SelectItem>
-                        <SelectItem value="yearly">Yearly</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+            </div>
+            <FormField
+              control={form.control}
+              name="repeat"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Repeat</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select repeat cycle" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="none">None</SelectItem>
+                      <SelectItem value="daily">Daily</SelectItem>
+                      <SelectItem value="weekly">Weekly</SelectItem>
+                      <SelectItem value="monthly">Monthly</SelectItem>
+                      <SelectItem value="yearly">Yearly</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="notes"
@@ -284,7 +314,13 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
               )}
             />
             <DialogFooter>
-              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => onOpenChange(false)}
+              >
+                Cancel
+              </Button>
               <Button type="submit">Save Event</Button>
             </DialogFooter>
           </form>
