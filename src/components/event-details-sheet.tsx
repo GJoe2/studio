@@ -9,10 +9,10 @@ import {
   SheetFooter
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Calendar, Clock, Edit, Trash2, StickyNote } from 'lucide-react';
+import { Calendar, Clock, Edit, Trash2, StickyNote, Bell } from 'lucide-react';
 import { format } from 'date-fns';
 import type { CalendarEvent } from '@/lib/types';
-import { TimerWidget } from './timer-widget';
+import { Badge } from './ui/badge';
 
 interface EventDetailsSheetProps {
   event: CalendarEvent | null;
@@ -36,7 +36,7 @@ export function EventDetailsSheet({
       <SheetContent className="flex flex-col">
         <SheetHeader>
           <SheetTitle className="text-2xl font-headline">{event.title}</SheetTitle>
-          <SheetDescription asChild>
+          <SheetDescription>
             <div className="flex items-center pt-2 text-sm text-muted-foreground">
               <div className="flex items-center mr-4">
                 <Calendar className="mr-2 h-4 w-4" />
@@ -50,16 +50,16 @@ export function EventDetailsSheet({
           </SheetDescription>
         </SheetHeader>
         <div className="flex-grow py-4 space-y-6 overflow-y-auto">
+          {event.hasReminder && (
+            <div className="flex items-center">
+              <Bell className="mr-2 h-4 w-4 text-accent-foreground" />
+              <span className="text-sm font-medium text-accent-foreground">Reminder is On</span>
+            </div>
+          )}
           {event.notes && (
              <div className="space-y-2">
                 <h3 className="font-semibold flex items-center"><StickyNote className="mr-2 h-4 w-4"/> Notes</h3>
                 <p className="text-sm text-muted-foreground bg-secondary p-4 rounded-md whitespace-pre-wrap">{event.notes}</p>
-             </div>
-          )}
-           {event.timerDuration > 0 && (
-             <div className="space-y-2">
-                <h3 className="font-semibold">Focus Timer</h3>
-                <TimerWidget durationInMinutes={event.timerDuration} />
              </div>
           )}
         </div>

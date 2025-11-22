@@ -5,5 +5,5 @@ export interface CalendarEvent {
   startTime: string; // "HH:mm"
   endTime: string; // "HH:mm"
   notes?: string;
-  timerDuration: number; // in minutes
+  hasReminder: boolean;
 }

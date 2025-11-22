@@ -29,13 +29,14 @@ import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import type { CalendarEvent } from '@/lib/types';
 import { useEffect } from 'react';
+import { Switch } from './ui/switch';
 
 const eventSchema = z.object({
   title: z.string().min(1, 'Title is required'),
   date: z.date({ required_error: 'Date is required' }),
   startTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Invalid time format (HH:mm)'),
   endTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Invalid time format (HH:mm)'),
-  timerDuration: z.coerce.number().min(0, 'Duration must be positive').int(),
+  hasReminder: z.boolean(),
   notes: z.string().optional(),
 });
 
@@ -56,7 +57,7 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
       title: '',
       startTime: '09:00',
       endTime: '10:00',
-      timerDuration: 0,
+      hasReminder: true,
       notes: '',
     },
   });
@@ -68,7 +69,7 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
         date: event.date,
         startTime: event.startTime,
         endTime: event.endTime,
-        timerDuration: event.timerDuration,
+        hasReminder: event.hasReminder,
         notes: event.notes || '',
       });
     } else {
@@ -77,7 +78,7 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
         date: selectedDay || new Date(),
         startTime: '09:00',
         endTime: '10:00',
-        timerDuration: 0,
+        hasReminder: true,
         notes: '',
       });
     }
@@ -179,14 +180,21 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
             </div>
              <FormField
               control={form.control}
-              name="timerDuration"
+              name="hasReminder"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Focus Timer (minutes)</FormLabel>
+                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                  <div className="space-y-0.5">
+                    <FormLabel>Enable Reminder</FormLabel>
+                     <DialogDescription>
+                      Get a notification for this event.
+                    </DialogDescription>
+                  </div>
                   <FormControl>
-                    <Input type="number" placeholder="e.g., 25" {...field} />
+                    <Switch
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
                   </FormControl>
-                  <FormMessage />
                 </FormItem>
               )}
             />
