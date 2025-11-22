@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { addDays, eachDayOfInterval, endOfWeek, startOfDay, startOfWeek } from 'date-fns';
+import { useState, useEffect, useCallback } from 'react';
+import { addDays, eachDayOfInterval, endOfWeek, startOfDay, startOfWeek, differenceInMilliseconds } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import type { CalendarEvent } from '@/lib/types';
 import { mockEvents } from '@/lib/data';
@@ -11,6 +11,7 @@ import { ListView } from '@/components/list-view';
 import { EventDialog } from '@/components/event-dialog';
 import { EventDetailsSheet } from '@/components/event-details-sheet';
 import { IntelligentSchedulerDialog } from '@/components/intelligent-scheduler-dialog';
+import { Button } from './ui/button';
 
 type View = 'month' | 'week' | 'day';
 
@@ -24,6 +25,73 @@ export function TimeWiseCalendar() {
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
   const [selectedDay, setSelectedDay] = useState<Date | null>(null);
   const { toast } = useToast();
+
+  const handleSnooze = useCallback((event: CalendarEvent) => {
+    toast({
+      title: 'Snoozed!',
+      description: `We'll remind you again for "${event.title}" in 5 minutes.`,
+    });
+    setTimeout(() => {
+        triggerReminder(event, true);
+    }, 5 * 60 * 1000); // 5 minutes
+  }, [toast]);
+
+  const triggerReminder = useCallback((event: CalendarEvent, isSnoozed = false) => {
+    toast({
+      title: `${isSnoozed ? 'Snoozed Reminder' : 'Upcoming Event'}`,
+      description: `"${event.title}" is starting at ${event.startTime}.`,
+      action: (
+        <Button variant="secondary" size="sm" onClick={() => handleSnooze(event)}>
+          Snooze 5 min
+        </Button>
+      ),
+      duration: 10000, // Keep toast open for 10 seconds
+    });
+  }, [toast, handleSnooze]);
+
+
+  useEffect(() => {
+    const reminderIntervals = new Map<string, NodeJS.Timeout>();
+
+    const checkAndSetReminders = () => {
+      const now = new Date();
+      events.forEach(event => {
+        if (event.reminder !== 'none' && !reminderIntervals.has(event.id)) {
+          const [hours, minutes] = event.startTime.split(':').map(Number);
+          const eventDateTime = new Date(event.date);
+          eventDateTime.setHours(hours, minutes, 0, 0);
+
+          let reminderTimeInMinutes = 0;
+          if (event.reminder === 'custom' && event.customReminderTime) {
+            reminderTimeInMinutes = event.customReminderTime;
+          } else if (event.reminder !== 'custom') {
+            reminderTimeInMinutes = parseInt(event.reminder, 10);
+          }
+          
+          const reminderDateTime = new Date(eventDateTime.getTime() - reminderTimeInMinutes * 60 * 1000);
+          
+          const delay = differenceInMilliseconds(reminderDateTime, now);
+
+          if (delay > 0) {
+            const timeoutId = setTimeout(() => {
+              triggerReminder(event);
+              reminderIntervals.delete(event.id);
+            }, delay);
+            reminderIntervals.set(event.id, timeoutId);
+          }
+        }
+      });
+    };
+
+    checkAndSetReminders();
+    const checkInterval = setInterval(checkAndSetReminders, 60 * 1000); // Check every minute for new events
+
+    return () => {
+      clearInterval(checkInterval);
+      reminderIntervals.forEach(timeoutId => clearTimeout(timeoutId));
+    };
+  }, [events, triggerReminder]);
+
 
   const handleDateChange = (date: Date) => {
     setCurrentDate(date);
