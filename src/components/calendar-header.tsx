@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { ThemeSwitcher } from './theme-switcher';
 
 type View = 'month' | 'week' | 'day';
 
@@ -103,6 +104,7 @@ export function CalendarHeader({
       </div>
 
       <div className="flex items-center gap-2">
+         <ThemeSwitcher />
         <Select value={view} onValueChange={(v) => onViewChange(v as View)}>
           <SelectTrigger className="w-[120px]">
             <SelectValue placeholder="View" />

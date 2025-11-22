@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  :root, .light {
     --background: 220 13% 95%;
     --foreground: 240 10% 3.9%;
     --card: 220 13% 100%;
@@ -56,6 +56,52 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
+  }
+
+  .eye-candy {
+    --background: 240 20% 98%;
+    --foreground: 260 50% 15%;
+    --card: 250 30% 99%;
+    --card-foreground: 260 50% 15%;
+    --popover: 250 30% 99%;
+    --popover-foreground: 260 50% 15%;
+    --primary: 260 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 260 50% 95%;
+    --secondary-foreground: 260 50% 25%;
+    --muted: 260 50% 95%;
+    --muted-foreground: 260 40% 50%;
+    --accent: 340 90% 70%;
+    --accent-foreground: 260 50% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 30% 90%;
+    --input: 260 30% 90%;
+    --ring: 260 85% 65%;
+    --radius: 0.75rem;
+  }
+  
+  .solarized {
+    --background: 195 53% 94%; /* base3 */
+    --foreground: 195 15% 40%; /* base00 */
+    --card: 195 53% 89%; /* base2 */
+    --card-foreground: 195 15% 40%; /* base00 */
+    --popover: 195 53% 89%; /* base2 */
+    --popover-foreground: 195 15% 40%; /* base00 */
+    --primary: 180 50% 45%; /* cyan */
+    --primary-foreground: 195 53% 94%; /* base3 */
+    --secondary: 195 35% 85%; /* base1 */
+    --secondary-foreground: 195 15% 40%; /* base00 */
+    --muted: 195 35% 85%; /* base1 */
+    --muted-foreground: 195 15% 50%; /* base0 */
+    --accent: 38 61% 57%; /* orange */
+    --accent-foreground: 195 53% 94%; /* base3 */
+    --destructive: 350 63% 49%; /* red */
+    --destructive-foreground: 195 53% 94%; /* base3 */
+    --border: 195 20% 80%; /* base1 */
+    --input: 195 20% 80%;
+    --ring: 180 50% 45%; /* cyan */
+    --radius: 0.5rem;
   }
 }
 
