@@ -5,7 +5,7 @@ import type { CalendarEvent } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { Bell } from 'lucide-react';
+import { Bell, Repeat } from 'lucide-react';
 
 interface ListViewProps {
   days: Date[];
@@ -53,7 +53,10 @@ export function ListView({ days, events, onEventClick }: ListViewProps) {
                           <p className="text-sm text-muted-foreground truncate">{event.notes}</p>
                         )}
                       </div>
-                      {event.hasReminder && <Bell className="h-4 w-4 text-accent-foreground" />}
+                      <div className="flex gap-2">
+                        {event.reminder !== 'none' && <Bell className="h-4 w-4 text-accent-foreground" />}
+                        {event.repeat !== 'none' && <Repeat className="h-4 w-4 text-accent-foreground" />}
+                      </div>
                     </li>
                   ))}
                 </ul>

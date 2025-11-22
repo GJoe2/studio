@@ -1,3 +1,6 @@
+export type ReminderTime = 'none' | '5' | '10' | '15' | 'custom';
+export type RepeatCycle = 'none' | 'daily' | 'weekly' | 'monthly' | 'yearly';
+
 export interface CalendarEvent {
   id: string;
   title: string;
@@ -5,5 +8,7 @@ export interface CalendarEvent {
   startTime: string; // "HH:mm"
   endTime: string; // "HH:mm"
   notes?: string;
-  hasReminder: boolean;
+  reminder: ReminderTime;
+  customReminderTime?: number; // in minutes before
+  repeat: RepeatCycle;
 }

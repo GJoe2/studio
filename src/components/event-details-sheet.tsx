@@ -9,10 +9,11 @@ import {
   SheetFooter
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Calendar, Clock, Edit, Trash2, StickyNote, Bell } from 'lucide-react';
+import { Calendar, Clock, Edit, Trash2, StickyNote, Bell, Repeat } from 'lucide-react';
 import { format } from 'date-fns';
 import type { CalendarEvent } from '@/lib/types';
 import { Badge } from './ui/badge';
+import { cn } from '@/lib/utils';
 
 interface EventDetailsSheetProps {
   event: CalendarEvent | null;
@@ -30,6 +31,20 @@ export function EventDetailsSheet({
   onDelete,
 }: EventDetailsSheetProps) {
   if (!event) return null;
+
+  const getReminderText = () => {
+    if (event.reminder === 'none') return null;
+    if (event.reminder === 'custom') {
+      return `Reminder: ${event.customReminderTime} minutes before`;
+    }
+    return `Reminder: ${event.reminder} minutes before`;
+  }
+  
+  const getRepeatText = () => {
+    if (event.repeat === 'none') return null;
+    return `Repeats ${event.repeat.charAt(0).toUpperCase() + event.repeat.slice(1)}`;
+  }
+
 
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
@@ -50,12 +65,20 @@ export function EventDetailsSheet({
           </SheetDescription>
         </SheetHeader>
         <div className="flex-grow py-4 space-y-6 overflow-y-auto">
-          {event.hasReminder && (
-            <div className="flex items-center">
-              <Bell className="mr-2 h-4 w-4 text-accent-foreground" />
-              <span className="text-sm font-medium text-accent-foreground">Reminder is On</span>
-            </div>
-          )}
+          <div className="flex flex-col space-y-2">
+            {getReminderText() && (
+              <div className="flex items-center">
+                <Bell className="mr-2 h-4 w-4 text-accent-foreground" />
+                <span className="text-sm font-medium">{getReminderText()}</span>
+              </div>
+            )}
+            {getRepeatText() && (
+              <div className="flex items-center">
+                <Repeat className="mr-2 h-4 w-4 text-accent-foreground" />
+                <span className="text-sm font-medium">{getRepeatText()}</span>
+              </div>
+            )}
+          </div>
           {event.notes && (
              <div className="space-y-2">
                 <h3 className="font-semibold flex items-center"><StickyNote className="mr-2 h-4 w-4"/> Notes</h3>

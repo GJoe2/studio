@@ -27,16 +27,18 @@ import { Calendar } from '@/components/ui/calendar';
 import { CalendarIcon } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
-import type { CalendarEvent } from '@/lib/types';
+import type { CalendarEvent, ReminderTime, RepeatCycle } from '@/lib/types';
 import { useEffect } from 'react';
-import { Switch } from './ui/switch';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 
 const eventSchema = z.object({
   title: z.string().min(1, 'Title is required'),
   date: z.date({ required_error: 'Date is required' }),
   startTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Invalid time format (HH:mm)'),
   endTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, 'Invalid time format (HH:mm)'),
-  hasReminder: z.boolean(),
+  reminder: z.custom<ReminderTime>(),
+  customReminderTime: z.coerce.number().optional(),
+  repeat: z.custom<RepeatCycle>(),
   notes: z.string().optional(),
 });
 
@@ -57,10 +59,13 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
       title: '',
       startTime: '09:00',
       endTime: '10:00',
-      hasReminder: true,
+      reminder: '10',
+      repeat: 'none',
       notes: '',
     },
   });
+
+  const reminderValue = form.watch('reminder');
 
   useEffect(() => {
     if (event) {
@@ -69,7 +74,9 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
         date: event.date,
         startTime: event.startTime,
         endTime: event.endTime,
-        hasReminder: event.hasReminder,
+        reminder: event.reminder,
+        customReminderTime: event.customReminderTime,
+        repeat: event.repeat,
         notes: event.notes || '',
       });
     } else {
@@ -78,7 +85,9 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
         date: selectedDay || new Date(),
         startTime: '09:00',
         endTime: '10:00',
-        hasReminder: true,
+        reminder: '10',
+        customReminderTime: undefined,
+        repeat: 'none',
         notes: '',
       });
     }
@@ -178,26 +187,71 @@ export function EventDialog({ isOpen, onOpenChange, onSave, event, selectedDay }
                 )}
               />
             </div>
-             <FormField
-              control={form.control}
-              name="hasReminder"
-              render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
-                  <div className="space-y-0.5">
-                    <FormLabel>Enable Reminder</FormLabel>
-                     <DialogDescription>
-                      Get a notification for this event.
-                    </DialogDescription>
-                  </div>
-                  <FormControl>
-                    <Switch
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
-                  </FormControl>
-                </FormItem>
+             <div className="grid grid-cols-2 gap-4">
+               <FormField
+                control={form.control}
+                name="reminder"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Reminder</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select reminder time" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="none">None</SelectItem>
+                        <SelectItem value="5">5 minutes before</SelectItem>
+                        <SelectItem value="10">10 minutes before</SelectItem>
+                        <SelectItem value="15">15 minutes before</SelectItem>
+                        <SelectItem value="custom">Custom</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              {reminderValue === 'custom' && (
+                <FormField
+                  control={form.control}
+                  name="customReminderTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Custom (min)</FormLabel>
+                      <FormControl>
+                        <Input type="number" placeholder="Minutes before" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               )}
-            />
+             </div>
+             <FormField
+                control={form.control}
+                name="repeat"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Repeat</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select repeat cycle" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="none">None</SelectItem>
+                        <SelectItem value="daily">Daily</SelectItem>
+                        <SelectItem value="weekly">Weekly</SelectItem>
+                        <SelectItem value="monthly">Monthly</SelectItem>
+                        <SelectItem value="yearly">Yearly</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             <FormField
               control={form.control}
               name="notes"

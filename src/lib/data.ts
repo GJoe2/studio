@@ -8,7 +8,8 @@ export const mockEvents: CalendarEvent[] = [
     date: startOfToday(),
     startTime: '09:00',
     endTime: '09:30',
-    hasReminder: true,
+    reminder: '5',
+    repeat: 'daily',
   },
   {
     id: '2',
@@ -17,7 +18,8 @@ export const mockEvents: CalendarEvent[] = [
     startTime: '11:00',
     endTime: '12:30',
     notes: 'Review the new dashboard design. Focus on UX and accessibility.',
-    hasReminder: true,
+    reminder: '15',
+    repeat: 'none',
   },
   {
     id: '3',
@@ -25,7 +27,8 @@ export const mockEvents: CalendarEvent[] = [
     date: startOfToday(),
     startTime: '14:00',
     endTime: '15:00',
-    hasReminder: false,
+    reminder: 'none',
+    repeat: 'none',
   },
   {
     id: '4',
@@ -34,7 +37,8 @@ export const mockEvents: CalendarEvent[] = [
     startTime: '10:00',
     endTime: '11:00',
     notes: 'Discuss Q3 roadmap and deliverables.',
-    hasReminder: true,
+    reminder: '10',
+    repeat: 'none',
   },
   {
     id: '5',
@@ -42,7 +46,8 @@ export const mockEvents: CalendarEvent[] = [
     date: subDays(startOfToday(), 3),
     startTime: '13:00',
     endTime: '15:30',
-    hasReminder: false,
+    reminder: 'none',
+    repeat: 'none',
   },
   {
     id: '6',
@@ -50,7 +55,9 @@ export const mockEvents: CalendarEvent[] = [
     date: addDays(startOfToday(), 10),
     startTime: '16:00',
     endTime: '16:45',
-    hasReminder: true,
+    reminder: 'custom',
+    customReminderTime: 60,
+    repeat: 'none',
   },
    {
     id: '7',
@@ -58,7 +65,8 @@ export const mockEvents: CalendarEvent[] = [
     date: subDays(startOfToday(), 4),
     startTime: '10:30',
     endTime: '11:00',
-    hasReminder: false,
+    reminder: 'none',
+    repeat: 'weekly',
   },
 ];
 
